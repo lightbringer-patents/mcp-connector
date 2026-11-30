@@ -1,31 +1,83 @@
 # Connector release and compatibility
 
-Public discovery on 2026-11-17 returned service version 4.26.0, 49 tools and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
+Public discovery on 2026-11-30 returned service version 4.29.1, 49 tools (18 read-only and 31 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
-## Service 4.26.0 discovery
+## Service 4.29.1
 
-- Align connector metadata with the live service. This preparation does not establish registry publication or host approval.
-- Public discovery now advertises `list_journeys`, `start_journey`, `ask_agent`, `answer_agent` and `cancel_task`. `get_task_status` also returns journey conversation progress, questions and outcomes.
-- The existing journeys skill runs only when the required tools are available in the connected host. Plugin package versions and host reviews remain independent.
-- The `delete_asset` schema now includes vault files. Anonymous schema verification does not establish authenticated deletion acceptance.
+- The live `create_asset` schema advertises `strategy`, `innovation` and `invention_disclosure`. Lightweight ideas use the innovation schema. Direct disclosures use `get_innovation_template` and the invention-disclosure variant.
+- `get_innovation_template` is titled **Read Lightbringer invention disclosure guide**. Its compatible tool name remains unchanged; its guide is for disclosures, not ordinary idea saves.
+- The live journey choices are `next-steps`, `prior-art-search`, `patentability-assessment` and `what-to-patent`. Invention capture is not advertised in this version, so disclosure capture uses the direct route. Skills may recommend a guided capture journey only when a connection advertises it.
+- The README census and annotation lists match public discovery. `show_invention_capture` is non-read-only. `get_connection_profile` is not advertised and is omitted from the census. `get_review` does not advertise `include_asset_id`; review-asset documentation remains separate pending work.
+- Connector metadata 4.29.1 is prepared, not published. On 2026-11-30 the registry's latest entry still reported active version 4.29.0, published on 2026-11-26 at 17:26:31 UTC. Host tool approval and plugin publication remain independent.
+
+## Service 4.29.0
+
+Not yet verified against the deployed service. Record the discovery date, tool count and acceptance results here when the release is checked.
+
+- **Earlier invention disclosure tools retired.** `list_innovations`, `get_innovation`, `register_innovation` and `update_innovation` are removed from the catalogue. Their replacements address the same invention disclosures: `search` with `category: "innovation"` (and `category: "application"` for submitted disclosures), `fetch` with `include_asset: true`, and `create_asset` or `update_asset` with `type: invention_disclosure`. A call from a client that still holds an older tool list returns guidance that names the replacement, and reads and writes nothing. Server instructions and the `request-patent-preparation` prompt name the replacements.
+- **Saved reports.** `show_report` is a new read-only tool with a report view component. It presents a saved report by its `report:<id>` from `search`, `fetch` or a completed run, and returns the complete saved text and the report link. Sections start open or collapsed as the saved report sets them. A completed run that saved a report names it in the result text of `get_task_status`; its structured result is unchanged. Where the view is not available, the assistant gives the text version with a line that says so.
+- **Journeys.** `start_journey` names a further run, a comparison of which inventions to consider protecting, with the inputs `inventions` and `businessContext`. `start_journey` no longer advertises `writable_ids`; a client that holds the earlier definition and sends it starts the same run with no records attached, and the agent asks for access during the run. The description now states what the tool does and what each run delivers. Guidance on giving inputs, following the task and answering questions is in the server instructions and the journeys skill.
+- **Record comments.** `comment`, `update_comment_thread` and `delete_comment` accept a Strategy as a target. A drawing of an invention disclosure, or of a PCT application's inventor additions, takes one thread of its own through the new optional `illustration_id`. `fetch` with `include_discussions` returns these threads. Calls with the earlier arguments are unchanged.
+- **PCT inventor additions.** `fetch` with `include_asset: true` reads `document:<id>#inventor_additions`. `update_asset` adds an `inventor_additions` variant that replaces the text at the fetched revision and changes or removes drawings. `request_upload_url` accepts that asset ID as an illustration destination. The other variants are unchanged.
+- **Report assets.** Section entries of a report asset returned by `fetch` can carry `initiallyCollapsed`. A host that holds the earlier `fetch` definition can receive this field.
+- **Patent tools.** The descriptions of `import_patent` and `refresh_patent_family` are shortened. Inputs, results and behavior are unchanged.
+- **Review inbox component.** The first tab is labelled Prioritised. Review selection and status requests are unchanged.
+- **Host review.** On ChatGPT the four retired tools disappear at once, `show_report` becomes available only after its checks, and changed definitions may remain held, so hosts can expose different combinations. Skills select operations from the tools and fields a connection advertises. Where a replacement write is not advertised, a disclosure stays in the conversation as pending registration. Where `show_report` is not advertised, a saved report is given as text with its link.
+- **Acceptance checks.** Before claiming acceptance, refresh each supported host and record which tools and updated definitions it offers. With a synthetic workspace, register, read and update a disclosure through the asset tools, and call a retired tool from a client that holds an older list to confirm the guidance and that nothing is written. Run a prior-art search to a saved report and open it with `show_report`; repeat where the tool is held and on a read-only connection. Start a run with `writable_ids` from a client that holds the earlier definition. Fetch a report asset whose sections start collapsed from a host that holds the earlier `fetch` definition. Comment on a Strategy and on a drawing, and read the threads back.
+- Endpoint and OAuth configuration are unchanged.
+
+## Service 4.28.0
+
+Not yet verified against the deployed service. Record the discovery date, tool count and acceptance results here when the release is checked.
+
+- **Earlier invention disclosure tools.** `list_innovations`, `get_innovation`, `register_innovation` and `update_innovation` are described as deprecated compatibility interfaces. They stay available for existing clients and address the same invention disclosures as their replacements: `search` with `category: "innovation"`, `fetch` with `include_asset: true`, and `create_asset` or `update_asset` with `type: invention_disclosure`. Server instructions prefer the replacements where advertised and keep the earlier tools as fallbacks. No tool is removed.
+- **Identifiers.** `get_innovation`, `update_innovation`, `request_patent_preparation`, `show_invention_capture`, `start_innovation_feedback`, `list_tasks`, the documents of `invite_members` and the destinations of `request_upload_url` accept an invention disclosure as `document:<id>`, as `search` returns it, or as its bare ID. Bare IDs continue to work.
+- **Suggested drawings.** `fetch` accepts optional `include_illustration_suggestions` with `include_asset: true` and then returns the drawings an invention disclosure suggests preparing as read-only `illustrationSuggestions`. Calls without it return the earlier asset shape.
+- **Contributors.** `update_asset` states that an innovation's `contributors` is the complete desired list of display names. Names omitted from an update are removed. Contributors are credit only: they grant no access, send no invitation and are not inventor or assignment data.
+- **Journeys.** `start_journey` names two more journeys, a prior-art search and a preliminary patentability assessment for one invention, with the inputs `invention`, `searchScope` and `assessmentScope`. A prior-art search uses Lightbringer credits and starts only after the user agrees. Optional `writable_ids` names up to ten documents or reports that the conversation may change; a read-only connection that sends it is refused and nothing is started. `start_journey`, `answer_agent` and `ask_agent` advertise `openWorldHint: true`, because a journey can send key technical terms and the applicant's and inventors' names to external patent and web search.
+- **Patent imports.** `import_patent` results add `creditsCharged`: the credits that request charged, or 0 when the import was free or returned an existing record.
+- **Files.** `request_upload_url` instructions name the upload host, so a user whose host restricts outbound requests can allow it and ask again. Upload and download links can use a Lightbringer file domain; links issued earlier continue to work.
+- **Server instructions.** The instructions open with what the tools work with and when they apply, for clients that load tool definitions on demand.
+- **Host review.** New tools become available in each host only after its checks, and changed definitions may remain held, so hosts can expose different combinations. A held `start_journey` keeps naming only its earlier journey, and the journeys skill starts only journeys the description names. A held identifier definition accepts only the bare ID, so skills send `document:<id>` only where the advertised schema accepts it. A host holding the earlier `import_patent` definition receives results that include `creditsCharged`.
+- **Acceptance checks.** Before claiming acceptance, refresh each supported host and record which updated definitions it offers. With a synthetic workspace, register, read and update a disclosure through both the asset tools and the earlier tools, using bare and prefixed identifiers where advertised. Read suggested drawings. Run both new journeys on read-only and read/write connections, including the credit agreement and a refused `writable_ids`. Import a publication and check the reported credits from hosts holding the earlier and the updated definitions. Upload a file and confirm stored images display in the invention capture component.
+- Endpoint and OAuth configuration are unchanged.
+
+## Service 4.27.0
+
+Not yet verified against the deployed service. Record the discovery date, tool count and acceptance results here when the release is checked.
+
+- **Innovation and disclosure assets.** `create_asset`, `update_asset` and `delete_asset` add `innovation` and `invention_disclosure` variants. `update_asset` also edits a case's related innovations through a `document:<id>#case` reference and archives or restores records as a separate change; `delete_asset` also removes a supporting attachment. The Strategy and vault variants are unchanged. `fetch` with `include_asset: true` returns innovation, disclosure, draft, report and case relationship state, with optional `include_insights_and_illustrations`, `include_attachments`, `include_inventors` and `include_discussions`.
+- **Linked disclosures.** `register_innovation` accepts optional `sourceInnovations`, and `sourceIdeas` as its earlier name; supply one or the other. The `create_asset` disclosure variant accepts a definition together with `sourceInnovations`, which links the saved innovations and carries over their supporting files and drawings. Calls without source references are unchanged.
+- **Supporting files.** `request_upload_url` adds a `document` destination for supporting files on an innovation or draft invention disclosure, and `get_attachment` reads an original file by its attachment ID. Illustration and vault uploads are unchanged.
+- **Record comments.** `comment`, `update_comment_thread` and `delete_comment` start, reply to, resolve, reopen and delete comment threads on invention disclosures, patent drafts and commentable reports. `get_innovation` and `fetch` accept `include_discussions`. Review comments continue to use the review tools. Server instructions ask for approval of outgoing comments and a thread check after an uncertain result.
+- **Journeys.** `start_journey` names each journey it can start, with its inputs, in its own description, and accepts only those journeys and inputs. `list_journeys` is retired; a call from a client holding an older tool list returns guidance to use `start_journey`. `ask_agent` is available on read-only connections for journey conversations.
+- **Tasks.** `list_tasks` accepts optional `include_conversations`, which defaults to false; without it the listing returns feedback tasks as before. When a start or follow-up returns an unexpected response, the result explains that the work possibly started and asks the client to check before starting it again.
+- **Invention capture component.** `review_digest` accepts `optional_suggestions`, or `optional_ideas` as its earlier name, but not both.
+- **Host review.** New tools become available in each host only after its checks, and changed definitions may remain held, so hosts can expose different combinations. On ChatGPT a removed tool disappears immediately, while a held `start_journey` keeps its earlier description; the journeys skill starts no journey when `start_journey` names none. Skills use linked registration only when a definition advertising the source field is available.
+- **Acceptance checks.** Before claiming acceptance, refresh each supported host and record which new and updated definitions it offers. With a synthetic workspace, register a disclosure linked to a saved innovation through each advertised path and read it back; add, reply to, resolve and delete a comment on a synthetic disclosure; upload, read and delete a supporting file. Confirm that feedback-task listing, Strategy and vault paths and the invention capture component still work with the earlier definitions.
+- Endpoint and OAuth configuration are unchanged.
+
+## Service 4.26.0
+
+Not yet verified against the deployed service. Record the discovery date, tool count and acceptance results here when the release is checked.
+
+- **Journeys.** `list_journeys`, `start_journey`, `answer_agent`, `cancel_task` and `ask_agent` become part of the regular catalogue. Journeys can be listed, started, answered and cancelled with read consent; on a read-only connection the journey's agent does not save. `ask_agent` requires write consent and continues a completed journey conversation, or one that needs attention.
+- **Task status.** `get_task_status` accepts an optional `wait_seconds` on every connection and returns agent conversations as well as feedback tasks. Feedback-task calls and results are unchanged: a feedback task returns at once. Conversation results can include `next_step`.
+- **MCP tasks.** On protocol version 2026-07-28, a client that declares the Tasks extension can receive an MCP task for a running journey turn and follow it with `tasks/get`, or stop it with `tasks/cancel`. Other clients receive the conversation task as before.
+- **Vault file deletion.** `delete_asset` adds a `vault_file` input variant that permanently deletes one vault file by the `vault_file:<id>` reference returned by `search` or `fetch`. It requires write consent and the caller's existing vault permissions; folders cannot be deleted through this variant. A vault result returns the deleted file's name and folder. The Strategy variant's inputs, results and behavior are unchanged. A not-found answer means the file may already have been deleted or is not accessible; an unknown outcome asks the client to search the vault before retrying or reporting a failure.
+- **Portfolio component.** `show_patent_portfolio` describes groups as patent families and records as applications. For an application in prosecution, a record can include the current prosecution step, who it awaits, the office action date and the open response deadline recorded in Lightbringer.
+- **Components and instructions.** The invention-capture component loads stored artwork only from Lightbringer's own storage. Buttons in the review inbox, invention capture and report components send requests that name the selected record IDs. Server instructions place the essential service rules first. Tool results contain only the fields their advertised output schemas define.
+- **Host review.** New tools become available in each host only after its checks, and changed definitions may remain held, so hosts can expose different combinations. The journeys skill starts a journey only when the connection also offers `answer_agent` and a `get_task_status` that accepts `wait_seconds`. That guard is a skill change and needs a package update; package publication remains separate from tool review.
+- **Acceptance checks.** Before claiming acceptance, refresh each supported host and verify which journey tools and updated definitions it offers. Run a synthetic journey through questions, an outcome and cancellation on read-only and read/write connections. Delete a synthetic vault file and confirm through `search` that it is gone. Confirm that existing feedback-task, Strategy-deletion and portfolio paths still work with the earlier definitions.
+- Endpoint and OAuth configuration are unchanged.
 
 ## Service 4.25.0 catch-up
 
-- Align `server.json` with the live service and reconcile #27 and #28. The registry still listed 4.21.1 when checked on 13 November 2026; preparing this metadata does not publish it.
+- Connector metadata 4.25.0 reconciled #27 and #28 and was published on 13 November 2026 at 17:39:23 UTC. The [exact-version registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lightbringer%2Fconnector/versions/4.25.0), rechecked on 30 November 2026, confirms that publication and active status; it is no longer the latest version. Host approval remains separate.
 - Include `show_patent_portfolio` and `show_invention_capture`, illustration/vault uploads, optional illustration readback and collaborator invitations. Preserve existing tool names and compatibility inputs.
 - Components, new schemas and package versions are reviewed independently by each host. If presentation is unavailable or held, retain concise text and platform continuations; do not assume package publication unlocks tools.
 - The combined plugin candidates are portable 5.6.1 and Claude 1.9.1. Their eleven skills include restored patent-review guidance and conditional journeys. Journey tools and the vault-deletion input are not part of the normal 4.25.0 catalogue.
 - Anonymous discovery and local validation do not establish authenticated write acceptance, directory approval or registry publication. Endpoint and OAuth configuration are unchanged.
-
-## Vault file deletion
-
-The input variant is present in service 4.26.0 public discovery, checked on 2026-11-17. Authenticated deletion and each host’s acceptance remain unverified.
-
-- `delete_asset` adds a `vault_file` input variant that permanently deletes one vault file by the `vault_file:<id>` reference returned by `search` or `fetch`. The Strategy variant's inputs, results and behavior are unchanged, and no tool, scope, endpoint or OAuth configuration is added.
-- Deletion requires write consent and the caller's existing vault permissions. Folders cannot be deleted through this variant. A vault result returns the deleted file's name and folder; the Strategy result shape is unchanged.
-- A not-found answer means the file may already have been deleted or is not accessible. An unknown outcome asks the client to search the vault before retrying or reporting a failure.
-- This is an additive change to an existing tool. Hosts keep Strategy-only deletion until they refresh their tool definitions. Before claiming acceptance, refresh each supported host and verify that it accepts the updated definition and offers the `vault_file` variant, then delete a synthetic vault file and confirm through `search` that it is gone.
-- This release does not require a plugin package update.
 
 ## Service 4.23.0 compatibility
 
@@ -151,6 +203,8 @@ Before claiming authenticated portfolio workflow or host acceptance:
 | `validate_invention` | Removed; registration validates and saves in one request. |
 
 The renamed tools have no compatibility aliases. Update installed skills and saved references, and refresh client tool discovery when migrating to this interface. The status input is `task_id`, not a legacy ticket; one task represents the complete feedback run. Preparation returns `outcome: requested | already_requested` without a task ID.
+
+Service 4.29.0 later retired `list_innovations`, `get_innovation`, `register_innovation` and `update_innovation`; see that entry above for their replacements.
 
 ## Verification before release
 
