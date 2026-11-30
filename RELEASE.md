@@ -4,7 +4,7 @@ Public discovery on 2026-11-30 returned service version 4.29.1, 49 tools (18 rea
 
 ## Next service release: agent workflows
 
-Not yet released. Record the service version, discovery date, tool count and acceptance results here when the release is checked.
+Not yet verified against the deployed service. When the release is checked, put its service version in this heading and record the discovery date, tool count and acceptance results here.
 
 - **Start tool renamed.** `start_agent_workflow` replaces `start_journey`. It starts the same agent workflows (`next-steps`, `prior-art-search`, `patentability-assessment` and `what-to-patent`) with the same `inputs`. The argument that selects the agent workflow is `workflow`, in place of `journey`. The annotations do not change. There is no alias. The tool count does not change.
 - **Retired name.** A call to `start_journey` from a client that holds an older tool list starts nothing. It returns guidance to call `start_agent_workflow`. The guidance of the retired `list_journeys` tool also names `start_agent_workflow`.
