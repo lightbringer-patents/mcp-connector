@@ -1,6 +1,14 @@
 # Connector release and compatibility
 
-Public discovery on 2026-11-13 returned service version 4.25.0, 44 tools and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
+Public discovery on 2026-11-30 returned service version 4.29.1, 49 tools (18 read-only and 31 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
+
+## Service 4.29.1
+
+- The live `create_asset` schema advertises `strategy`, `innovation` and `invention_disclosure`. Lightweight ideas use the innovation schema. Direct disclosures use `get_innovation_template` and the invention-disclosure variant.
+- `get_innovation_template` is titled **Read Lightbringer invention disclosure guide**. Its compatible tool name remains unchanged; its guide is for disclosures, not ordinary idea saves.
+- The live journey choices are `next-steps`, `prior-art-search`, `patentability-assessment` and `what-to-patent`. Invention capture is not advertised in this version, so disclosure capture uses the direct route. Skills may recommend a guided capture journey only when a connection advertises it.
+- The README census and annotation lists match public discovery. `show_invention_capture` is non-read-only. `get_connection_profile` is not advertised and is omitted from the census. `get_review` does not advertise `include_asset_id`; review-asset documentation remains separate pending work.
+- Connector metadata 4.29.1 is prepared, not published. On 2026-11-30 the registry's latest entry still reported active version 4.29.0, published on 2026-11-26 at 17:26:31 UTC. Host tool approval and plugin publication remain independent.
 
 ## Service 4.29.0
 
@@ -65,7 +73,7 @@ Not yet verified against the deployed service. Record the discovery date, tool c
 
 ## Service 4.25.0 catch-up
 
-- Align `server.json` with the live service and reconcile #27 and #28. The registry still listed 4.21.1 when checked on 13 November 2026; preparing this metadata does not publish it.
+- Connector metadata 4.25.0 reconciled #27 and #28 and was published on 13 November 2026 at 17:39:23 UTC. The [exact-version registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lightbringer%2Fconnector/versions/4.25.0), rechecked on 30 November 2026, confirms that publication and active status; it is no longer the latest version. Host approval remains separate.
 - Include `show_patent_portfolio` and `show_invention_capture`, illustration/vault uploads, optional illustration readback and collaborator invitations. Preserve existing tool names and compatibility inputs.
 - Components, new schemas and package versions are reviewed independently by each host. If presentation is unavailable or held, retain concise text and platform continuations; do not assume package publication unlocks tools.
 - The combined plugin candidates are portable 5.6.1 and Claude 1.9.1. Their eleven skills include restored patent-review guidance and conditional journeys. Journey tools and the vault-deletion input are not part of the normal 4.25.0 catalogue.
