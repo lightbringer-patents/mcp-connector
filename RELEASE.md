@@ -2,6 +2,18 @@
 
 Public discovery on 2026-11-30 returned service version 4.29.1, 49 tools (18 read-only and 31 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
+## Next service release: agent workflows
+
+Not yet released. Record the service version, discovery date, tool count and acceptance results here when the release is checked.
+
+- **Start tool renamed.** `start_agent_workflow` replaces `start_journey`. It starts the same agent workflows (`next-steps`, `prior-art-search`, `patentability-assessment` and `what-to-patent`) with the same `inputs`. The argument that selects the agent workflow is `workflow`, in place of `journey`. The annotations do not change. There is no alias. The tool count does not change.
+- **Retired name.** A call to `start_journey` from a client that holds an older tool list starts nothing. It returns guidance to call `start_agent_workflow`. The guidance of the retired `list_journeys` tool also names `start_agent_workflow`.
+- **Output field renamed.** `start_agent_workflow`, `get_task_status`, `list_tasks`, `answer_agent`, `ask_agent` and `cancel_task` return `agent_workflow: { workflow, outcome }` in place of `journey: { journey_id, outcome }`. The `outcome` contents do not change. Results of automated feedback tasks do not have this field and do not change.
+- **Words.** Tool descriptions, server instructions and status lines say "agent workflow". The plugin skill `journeys` becomes `agent-workflows`. Update the plugin package to get the skill that calls `start_agent_workflow` and reads `agent_workflow.outcome`. An earlier package calls `start_journey` and receives the guidance above.
+- **Host review.** A host can offer a new tool only after its checks. On ChatGPT a removed tool disappears at once, so `start_journey` is not available and `start_agent_workflow` becomes available only after review. Until then, a ChatGPT user cannot start an agent workflow. Agent conversations that started earlier continue. A host that holds the earlier output schemas of the six tools can reject results that give `agent_workflow`.
+- **Acceptance checks.** Before claiming acceptance, refresh each supported host and record which tools and definitions it offers. Start each agent workflow with `start_agent_workflow` on read-only and read/write connections, follow it to an outcome, and read `agent_workflow` in the result of each of the six tools. Call `start_journey` from a client that holds an older tool list, and confirm the guidance and that nothing starts.
+- Endpoint and OAuth configuration are unchanged.
+
 ## Service 4.29.1
 
 - The live `create_asset` schema advertises `strategy`, `innovation` and `invention_disclosure`. Lightweight ideas use the innovation schema. Direct disclosures use `get_innovation_template` and the invention-disclosure variant.
