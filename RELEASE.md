@@ -1,5 +1,7 @@
 # Connector release and compatibility
 
+Connector 4.29.1 was published on 30 November 2026 at 12:37:47 UTC. The [exact-version registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lightbringer%2Fconnector/versions/4.29.1) and latest entry both returned active status, `isLatest: true`, and server metadata matching this release immediately after publication. Registry publication does not establish plugin directory publication.
+
 Public discovery on 2026-11-30 returned service version 4.29.1, 49 tools (18 read-only and 31 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
 ## Next service release: agent workflows
