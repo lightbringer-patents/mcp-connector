@@ -4,6 +4,21 @@ Connector 4.29.1 was published on 30 November 2026 at 12:37:47 UTC. The [exact-v
 
 Public discovery on 2026-11-30 returned service version 4.29.1, 49 tools (18 read-only and 31 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
+## Service 4.31.0
+
+Not yet verified against the deployed service. Record the discovery date, tool count and acceptance results here when the release is checked.
+
+- **Reports.** `create_asset` adds a `report` variant that saves a draft report from a title and titled Markdown sections. `update_asset` adds a `report` variant that changes the title, replaces only the supplied sections and section titles, adds sections and removes sections at the fetched revision. Only the report's creator, or a role that manages every report, can change it. A Markdown image is not stored and is reported as dropped. Both tools return a report receipt for these variants. The other variants are unchanged.
+- **Report editability.** In `fetch` with `include_asset: true`, a report asset's `editable` is now true where the caller can change its text, and false otherwise. Prosecution reports stay read-only.
+- **Application timelines.** `fetch` reads `document:<id>#application_timeline` as read-only content: the application's stages, current activity, events, recorded deadlines and the actions owned by the signed-in user. The timeline is read complete or the read fails; it takes no other `fetch` options.
+- **Prosecution rounds.** A prosecution round asset can include `letterHeader`, the details printed above the response letter.
+- **Credits.** Where the service reports them, `get_credits` adds `held`, the credits that running work has reserved, and `available`, the credits left for new paid work. Paid work that `available` does not cover is refused even when the balance is above zero. The fields are not returned to OpenAI clients until the updated definition is approved. When running work holds the remaining credits, a refused action says so and is not retried at once. Innovation feedback states that each analysis costs credits, charged by model usage.
+- **Reviews.** `list_reviews` accepts optional `document_id` to list only the reviews for one application, including reviews linked to its case. `add_comment` and `reply_to_comment` are described as deprecated compatibility interfaces; the replacement is `comment` on the asset that `get_review` returns in `asset_id`. Reviews without `asset_id` still take comments through these tools.
+- **Agent workflows.** The `start_agent_workflow` description is shorter. The inputs that each agent workflow uses, and which are required, are described in the `inputs` schema. The available agent workflows do not change.
+- **Host review.** On ChatGPT, changed definitions may remain held, so hosts can expose different combinations. A host that holds the earlier `create_asset` or `update_asset` definition cannot send the `report` variants. A host that holds the earlier `fetch` definition can receive a report asset with `editable: true` and a prosecution round with `letterHeader`, which that definition does not describe.
+- **Acceptance checks.** Before claiming acceptance, refresh each supported host and record which updated definitions it offers. With a synthetic workspace, create and update a draft report, read it back and confirm `editable`. Read an application timeline and a prosecution round with a letter header, from hosts holding the earlier and the updated `fetch` definitions. List reviews with and without `document_id`. Read credits from an OpenAI and a non-OpenAI client. Comment on a review with and without `asset_id`.
+- Endpoint and OAuth configuration are unchanged.
+
 ## Service 4.30.0
 
 Not yet verified against the deployed service. Record the discovery date, tool count and acceptance results here when the release is checked.
