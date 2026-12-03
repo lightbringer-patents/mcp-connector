@@ -1,13 +1,14 @@
 # Connector release and compatibility
 
-Connector 4.29.1 was published on 30 November 2026 at 12:37:47 UTC. The [exact-version registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lightbringer%2Fconnector/versions/4.29.1) and latest entry both returned active status, `isLatest: true`, and server metadata matching this release immediately after publication. Registry publication does not establish plugin directory publication.
+Connector 4.31.0 was published on 3 December 2026 at 13:41:27 UTC. The [exact-version registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lightbringer%2Fconnector/versions/4.31.0) and latest entry both returned active status, `isLatest: true`, and server metadata matching this release immediately after publication. Registry publication does not establish plugin directory publication.
 
-Public discovery on 2026-11-30 returned service version 4.29.1, 49 tools (18 read-only and 31 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
+Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 read-only and 32 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
 ## Service 4.31.0
 
-Not yet verified against the deployed service. Record the discovery date, tool count and acceptance results here when the release is checked.
+Anonymous discovery on 2026-12-03 matched the census in the README. Authenticated acceptance checks are not yet recorded.
 
+- **Compatibility start tool.** `start_journey` is advertised again, with its earlier definition, for clients that hold it. It starts `next-steps`, `prior-art-search`, `patentability-assessment` or `what-to-patent`, selected with `journey`, and its result gives `journey: { journey_id, outcome }`. `start_agent_workflow` is unchanged and is the only tool that starts `invention-capture`. The census counts both: 51 tools.
 - **Reports.** `create_asset` adds a `report` variant that saves a draft report from a title and titled Markdown sections. `update_asset` adds a `report` variant that changes the title, replaces only the supplied sections and section titles, adds sections and removes sections at the fetched revision. Only the report's creator, or a role that manages every report, can change it. A Markdown image is not stored and is reported as dropped. Both tools return a report receipt for these variants. The other variants are unchanged.
 - **Report editability.** In `fetch` with `include_asset: true`, a report asset's `editable` is now true where the caller can change its text, and false otherwise. Prosecution reports stay read-only.
 - **Application timelines.** `fetch` reads `document:<id>#application_timeline` as read-only content: the application's stages, current activity, events, recorded deadlines and the actions owned by the signed-in user. The timeline is read complete or the read fails; it takes no other `fetch` options.
