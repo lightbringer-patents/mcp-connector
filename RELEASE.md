@@ -4,6 +4,14 @@ Connector 4.31.0 was published on 3 December 2026 at 13:41:27 UTC. The [exact-ve
 
 Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 read-only and 32 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
+## Service 4.31.1
+
+Anonymous discovery on 2026-12-04 returned service version 4.31.1, 51 tools (19 read-only and 32 write) and five prompts, matching the census in the README. Authenticated acceptance checks are not yet recorded.
+
+- **Compatibility start tool.** `start_journey` returns to the earlier definition that ChatGPT clients hold. It starts `next-steps`, `prior-art-search` or `patentability-assessment`, selected with `journey`, and accepts optional `writable_ids`: up to ten documents or reports that the conversation may change. A read-only connection that sends `writable_ids` is refused, and nothing starts. Its result still gives `journey: { journey_id, outcome }`. `what-to-patent` and `invention-capture` start only through `start_agent_workflow`, which is unchanged.
+- **Census.** Tool names and read/write labels do not change: 51 tools, 19 read-only and 32 write.
+- Endpoint and OAuth configuration are unchanged.
+
 ## Service 4.31.0
 
 Anonymous discovery on 2026-12-03 matched the census in the README. Authenticated acceptance checks are not yet recorded.
