@@ -4,6 +4,17 @@ Connector 4.31.0 was published on 3 December 2026 at 13:41:27 UTC. The [exact-ve
 
 Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 read-only and 32 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
+## Service 4.31.3
+
+Service 4.31.3 includes the change of service 4.31.2. Anonymous discovery and authenticated acceptance checks are not yet recorded.
+
+- **Compatibility start tool.** `tools/list` offers `start_journey` only to OpenAI clients, with its earlier definition unchanged. A client that holds that definition can still call it, with the same inputs and result. Other clients start agent workflows with `start_agent_workflow`.
+- **Agent questions go to the user.** The descriptions of the agent conversation tools say that the agent's questions are for the user, and that `answer_agent` sends only answers that the user gave or approved. `start_agent_workflow` takes the inputs that the user gave or approved for the request. `next_step` gives the state of the conversation in words. Other tool descriptions now describe what each tool does and returns.
+- **Completed-run results.** The result of a completed agent workflow states whether it saved a report, which report the report view can show, and the label for a text version.
+- **Inventor names (4.31.2).** `update_asset` no longer advertises a pattern for disclosure inventor names that JSON Schema cannot carry. The service still rejects control and format characters, and the inputs it accepts do not change.
+- **Census.** Tool names, titles and read/write labels do not change, apart from `start_journey`. Other clients see 50 tools, 19 read-only and 31 write; OpenAI clients also see `start_journey`, 51 tools in all.
+- Endpoint and OAuth configuration are unchanged.
+
 ## Service 4.31.1
 
 Anonymous discovery on 2026-12-04 returned service version 4.31.1, 51 tools (19 read-only and 32 write) and five prompts, matching the census in the README. Authenticated acceptance checks are not yet recorded.
