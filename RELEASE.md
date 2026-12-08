@@ -4,6 +4,14 @@ Connector 4.31.0 was published on 3 December 2026 at 13:41:27 UTC. The [exact-ve
 
 Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 read-only and 32 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
+## Service 4.31.4
+
+Anonymous discovery and authenticated acceptance checks are not yet recorded.
+
+- **Compatibility start tool retired.** `start_journey` is retired for every client. No client sees it in `tools/list`, and a call to it returns guidance to use `start_agent_workflow`.
+- **Census.** Every client sees 50 tools, 19 read-only and 31 write. Other tool names, titles and read/write labels do not change.
+- Endpoint and OAuth configuration are unchanged.
+
 ## Service 4.31.3
 
 Service 4.31.3 includes the change of service 4.31.2. Anonymous discovery and authenticated acceptance checks are not yet recorded.
