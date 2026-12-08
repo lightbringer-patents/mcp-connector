@@ -8,7 +8,7 @@ Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 rea
 
 Anonymous discovery and authenticated acceptance checks are not yet recorded.
 
-- **Start tool retired.** `start_journey` is retired for every client. `tools/list` no longer offers it, and a call to it returns guidance to use `start_agent_workflow`.
+- **Compatibility start tool retired.** `start_journey` is retired for every client. No client sees it in `tools/list`, and a call to it returns guidance to use `start_agent_workflow`.
 - **Census.** Every client sees 50 tools, 19 read-only and 31 write. Other tool names, titles and read/write labels do not change.
 - Endpoint and OAuth configuration are unchanged.
 
