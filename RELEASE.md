@@ -4,12 +4,15 @@ Connector 4.31.0 was published on 3 December 2026 at 13:41:27 UTC. The [exact-ve
 
 Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 read-only and 32 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
-## Service 4.31.4
+## Service 4.32.0
 
 Anonymous discovery and authenticated acceptance checks are not yet recorded.
 
-- **Compatibility start tool retired.** `start_journey` is retired for every client. No client sees it in `tools/list`, and a call to it returns guidance to use `start_agent_workflow`.
-- **Census.** Every client sees 50 tools, 19 read-only and 31 write. Other tool names, titles and read/write labels do not change.
+- **Invitations.** `invite_members` accepts any trimmed email address of 1 to 320 characters, up from a maximum of 254. The service checks each address and refuses an invalid one for that person only, so one unusual address no longer fails the whole request. Inputs that were valid before remain valid. When the service cannot tell which documents an existing member received, the result says that some documents may not have been shared, instead of reporting them all as shared. A refused request no longer says that a limit was reached.
+- **Signing out everywhere.** After the user signs out of Lightbringer on all devices, the next request is answered with the standard OAuth challenge, so the client asks the user to reconnect instead of failing until its token expires.
+- **Comments.** A comment write that times out or fails with an unclassified error is reported as possibly saved rather than refused; read the discussion again before retrying. The `delete_comment` description now states that the person who started a thread can delete it whatever their role, while deleting a reply depends on the role; its inputs and the deletion rules do not change.
+- **Skills.** The served skills tell the assistant to search outside Lightbringer for invention terms only when the user asks specifically for such a search, after warning that the terms leave Lightbringer and waiting for the user's confirmation. In patent review feedback, the inventor persona, the discovery screen and on-platform comments are defaults that the user can override after a warning.
+- **Census.** Tool names, titles and read/write labels do not change. Other clients see 50 tools, 19 read-only and 31 write; OpenAI clients also see `start_journey`, 51 tools in all.
 - Endpoint and OAuth configuration are unchanged.
 
 ## Service 4.31.3
