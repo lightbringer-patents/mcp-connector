@@ -4,6 +4,17 @@ Connector 4.31.0 was published on 3 December 2026 at 13:41:27 UTC. The [exact-ve
 
 Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 read-only and 32 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
+## Service 4.33.0
+
+Anonymous discovery and authenticated acceptance checks are not yet recorded.
+
+- **Steering a running conversation.** `ask_agent` sends a follow-up to a completed conversation or one that needs attention, and a message sent while the agent is working goes into that turn. If the turn ends as the message arrives, the call says to send it again.
+- **Draft figures.** A complete draft asset from `fetch` includes its figures in print order. `get_attachment` reads one figure image by the asset id and figure id. A draft the caller may not read still withholds its figures.
+- **Name lookup.** A prior-art search, and a new search inside a patentability assessment, looks up applicant and inventor names, and skips that lookup when the request says not to.
+- **Compatibility start tool.** `start_journey` stays retired for every client, including clients that previously still saw it. No client sees it in `tools/list`. A call returns guidance to use `start_agent_workflow` and starts nothing.
+- **Census.** Tool names do not change, apart from `start_journey` leaving every listing. Every client sees 50 tools, 19 read-only and 31 write.
+- Endpoint and OAuth configuration are unchanged.
+
 ## Service 4.31.4
 
 Anonymous discovery and authenticated acceptance checks are not yet recorded.
