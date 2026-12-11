@@ -101,7 +101,7 @@ Other hosts use their own connector UI or transport label; follow the matching p
 | `get_company_context_template` | read | Retrieve the current company-context capture guide and update schema. |
 | `update_company_context` | write | Update selected profile fields or shared notes using the current revision; requires moderator rights and write consent. |
 | `search` | read | Find accessible innovations, documents, Strategies, meetings and vault files by name or folder path. |
-| `fetch` | read | Read accessible records or vault files, read an application's timeline, opt into complete asset state for Strategies, innovations, invention disclosures, drafts, reports, prosecution rounds, case relationships and PCT inventor additions, or read selected patent sections with pagination. |
+| `fetch` | read | Read accessible records or vault files, read an application's timeline, opt into complete asset state for Strategies, innovations, invention disclosures, drafts, reports, prosecution rounds, case relationships and PCT inventor additions, or read selected patent sections with pagination. A draft's complete asset includes its figures in print order. |
 | `search_public_patents` | read | Find public patent publications by assignee, keywords or complete publication number. |
 | `show_invention_capture` | write | Present a saved innovation or its feedback through a supported component; retain a text fallback when unavailable. |
 | `show_patent_portfolio` | read | Present saved applications grouped into patent families, with recorded coverage and, for applications in prosecution, the current step and response deadline recorded in Lightbringer, through a supported component. |
@@ -109,7 +109,7 @@ Other hosts use their own connector UI or transport label; follow the matching p
 | `invite_members` | write | Invite approved people and roles to a saved innovation or published Strategy, subject to invitation permissions. |
 | `request_upload_url` | write | Start one authorised illustration, supporting-file or vault upload and obtain its transfer instructions. |
 | `register_upload` | write | Finish a transferred upload, confirming the saved drawing, supporting file or vault file. |
-| `get_attachment` | read | Read an original supporting file attached to an innovation or invention disclosure, by its attachment ID. |
+| `get_attachment` | read | Read an original supporting file attached to an innovation or invention disclosure by its attachment ID, or one figure image of a priority draft or application text by that asset id and a figure id. |
 | `list_trade_secrets` | read¹ | List the trade secret register entries you can open by reference, title, status and dates, without entry content. |
 | `get_strategy_template` | read | Retrieve the current Strategy capture guide, schema and example; requires Strategy management rights. |
 | `create_asset` | write | Save an innovation, an invention disclosure (optionally linked to saved innovations), a populated draft Strategy or a draft report. |
@@ -134,7 +134,7 @@ Other hosts use their own connector UI or transport label; follow the matching p
 | `get_task_status` | write² | Refresh an automated feedback task, or read an agent conversation, using its `task_id`; waits up to `wait_seconds` for a running conversation to change. |
 | `start_agent_workflow` | write⁴ | Start an agent workflow that the tool names, and return its agent conversation task. |
 | `answer_agent` | write⁴ | Send answers to the open questions of an agent conversation. |
-| `ask_agent` | write⁴ | Send a follow-up to a completed agent conversation, or to one that needs attention. |
+| `ask_agent` | write⁴ | Send a follow-up to a completed agent conversation or one that needs attention, or a steering message into a turn that is still running. |
 | `cancel_task` | write⁴ | Stop a running agent conversation, or one paused until the organisation has credits, when the user asks. |
 | `comment` | write⁵ | Start a comment thread on a quoted passage of an invention disclosure, patent draft, Strategy, commentable report or prosecution round, or on a drawing, or reply to one of its threads. |
 | `update_comment_thread` | write⁵ | Resolve or reopen a comment thread on a record. |
