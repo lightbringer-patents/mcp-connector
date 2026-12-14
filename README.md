@@ -193,13 +193,19 @@ compatibility interfaces for the same records. `get_strategy_template` and
 write; do not replay a failed or uncertain write through another interface.
 
 General service rules and workflow entry points are available before sign-in.
-Public web and patent search providers receive query terms, which can reveal
-unpublished inventions. Use general terms when sufficient. Before sharing
-confidential details, name the provider, explain what it would receive and ask
-what to share. If the user already approved those terms for that provider,
-proceed without asking again. A second search may duplicate an active workflow.
-If the user requests an independent search, follow their choice and distinguish
-its findings from the workflow result.
+
+Lightbringer provides tools for searching published patents. Using other web
+or patent search services sends query terms directly to those services, where
+Lightbringer cannot control their confidentiality. Those terms may reveal an
+unpublished invention.
+
+General technical terms can reduce disclosure risk. When it is unclear which
+confidential details may be shared with an outside service, explain what the
+service would receive and clarify the intended scope.
+
+An independent search may duplicate work already underway in a Lightbringer
+agent workflow. Keep findings from separate searches distinguishable from the
+workflow result.
 
 Startup identity and activity are optional
 snapshots: a client can finish authorization without receiving another startup
