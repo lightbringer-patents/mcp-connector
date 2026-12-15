@@ -4,6 +4,21 @@ Connector 4.31.0 was published on 3 December 2026 at 13:41:27 UTC. The [exact-ve
 
 Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 read-only and 32 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
+## Service 4.34.0
+
+Anonymous discovery and authenticated acceptance checks are not yet recorded.
+
+- **Review comment tools retired.** `add_comment` and `reply_to_comment` are retired. A passage comment or a thread reply on a review goes through `comment` on the asset that `get_review` returns in `asset_id` with `include_asset_id: true`. A remark on the review as a whole goes through `add_discussion_comment`. A review without `asset_id` takes no passage comments or thread replies through the connection. A call to a retired tool from a client that holds an older tool list returns guidance that names the replacement and posts nothing.
+- **Next steps view.** `show_next_steps` is a new tool with a view component. It presents the result of a completed Next steps agent workflow by its `task_id`, with an optional `prioritisation`, and returns `original_text`, the text version of the same result. It approves, completes and saves nothing.
+- **Reply channel.** `request_patent_preparation` accepts optional `contact_channel` (`email`, `phone` or `meeting`), `meeting_start_time` and `meeting_timezone`. A meeting request books the selected free time with the Lightbringer team, and the result gives the booked time. Meeting details without the meeting channel, or with only one of the two, are refused and nothing is submitted. Calls without these inputs are unchanged, and the structured result is unchanged.
+- **Invention capture component.** Where the connection can submit and the invention is not yet submitted, the submission action offers the available reply channels and free meeting times. The choice goes to the chat as the user's request.
+- **Reviews.** `list_reviews`, `get_review` and `respond_to_review` can report the signed-in user's role in a review as `reader`, alongside `creator` and `participant`.
+- **Server instructions.** The instructions explain that web or patent search services outside Lightbringer receive the query terms, which may reveal an unpublished invention, and that an independent search may duplicate work under way in an agent workflow. This replaces the earlier rule on invention terms.
+- **Census.** Every client sees 49 tools, 20 read-only and 29 write.
+- **Host review.** On ChatGPT the two retired tools disappear at once, `show_next_steps` becomes available only after its checks, and changed definitions may remain held. A host that holds the earlier `request_patent_preparation` definition cannot send a reply channel; the request is then made without one. A host that holds the earlier review definitions can receive the role `reader`, which those definitions do not describe.
+- **Acceptance checks.** Before claiming acceptance, refresh each supported host and record which tools and definitions it offers. Comment on a review with `asset_id` through `comment`, and call a retired tool from a client that holds an older tool list to confirm the guidance and that nothing is posted. Open a completed Next steps result with `show_next_steps`, and repeat where the tool is held. With a synthetic invention, request preparation with each reply channel, including a meeting, from hosts holding the earlier and the updated definition. Read a review where the user is a reader.
+- Endpoint and OAuth configuration are unchanged.
+
 ## Service 4.33.0
 
 Anonymous discovery and authenticated acceptance checks are not yet recorded.
@@ -285,7 +300,7 @@ Before claiming authenticated portfolio workflow or host acceptance:
 
 The renamed tools have no compatibility aliases. Update installed skills and saved references, and refresh client tool discovery when migrating to this interface. The status input is `task_id`, not a legacy ticket; one task represents the complete feedback run. Preparation returns `outcome: requested | already_requested` without a task ID.
 
-Service 4.29.0 later retired `list_innovations`, `get_innovation`, `register_innovation` and `update_innovation`; see that entry above for their replacements. Service 4.30.0 later retired `start_journey` in favour of `start_agent_workflow`.
+Service 4.29.0 later retired `list_innovations`, `get_innovation`, `register_innovation` and `update_innovation`; see that entry above for their replacements. Service 4.30.0 later retired `start_journey` in favour of `start_agent_workflow`. Service 4.34.0 later retired `add_comment` and `reply_to_comment` in favour of `comment`.
 
 ## Verification before release
 
