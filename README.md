@@ -90,7 +90,7 @@ Other hosts use their own connector UI or transport label; follow the matching p
 
 ## Tools
 
-49 tools — 20 read-only, 29 write, including `list_trade_secrets`, which needs its own scope. The table describes each tool's purpose. Its read/write labels follow `readOnlyHint`, not OAuth scope. Availability depends on consented scopes, permissions and service configuration; clients should discover their available tools and schemas through `tools/list`.
+49 tools — 19 read-only, 30 write, including `list_trade_secrets`, which needs its own scope. The table describes each tool's purpose. Its read/write labels follow `readOnlyHint`, not OAuth scope. Availability depends on consented scopes, permissions and service configuration; clients should discover their available tools and schemas through `tools/list`.
 
 | Tool | Type | Purpose |
 |---|---|---|
@@ -106,7 +106,7 @@ Other hosts use their own connector UI or transport label; follow the matching p
 | `show_invention_capture` | write | Present a saved innovation or its feedback through a supported component; retain a text fallback when unavailable. |
 | `show_patent_portfolio` | read | Present saved applications grouped into patent families, with recorded coverage and, for applications in prosecution, the current step and response deadline recorded in Lightbringer, through a supported component. |
 | `show_report` | read | Present a saved report in the report view by its `report:<id>`, with its complete saved text and link; the text version remains when the view is unavailable. |
-| `show_next_steps` | read | Present the result of a completed Next steps agent workflow in a view by its `task_id`, with an optional prioritisation of its items; the text version remains when the view is unavailable. |
+| `show_next_steps` | write | Available with read consent (`readOnlyHint: false`). Present the result of a completed Next steps agent workflow in a view by its `task_id`, with an optional prioritisation of its items; the text version remains when the view is unavailable. |
 | `invite_members` | write | Invite approved people and roles to a saved innovation or published Strategy, subject to invitation permissions. |
 | `request_upload_url` | write | Start one authorised illustration, supporting-file or vault upload and obtain its transfer instructions. |
 | `register_upload` | write | Finish a transferred upload, confirming the saved drawing, supporting file or vault file. |
