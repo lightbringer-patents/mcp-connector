@@ -16,7 +16,7 @@ Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five
 
 ## Service 4.34.0
 
-Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five prompts. Authenticated acceptance checks remain separate.
+Anonymous discovery and authenticated acceptance checks are not yet recorded.
 
 - **Review comment tools retired.** `add_comment` and `reply_to_comment` are retired. A passage comment or a thread reply on a review goes through `comment` on the asset that `get_review` returns in `asset_id` with `include_asset_id: true`. A remark on the review as a whole goes through `add_discussion_comment`. A review without `asset_id` takes no passage comments or thread replies through the connection. A call to a retired tool from a client that holds an older tool list returns guidance that names the replacement and posts nothing.
 - **Next steps view.** `show_next_steps` is a new tool with a view component. It presents the result of a completed Next steps agent workflow by its `task_id`, with an optional `prioritisation`, and returns `original_text`, the text version of the same result. It approves, completes and saves nothing.
@@ -31,7 +31,7 @@ Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five
 
 ## Service 4.33.0
 
-Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five prompts. Authenticated acceptance checks remain separate.
+Anonymous discovery and authenticated acceptance checks are not yet recorded.
 
 - **Steering a running conversation.** `ask_agent` sends a follow-up to a completed conversation or one that needs attention, and a message sent while the agent is working goes into that turn. If the turn ends as the message arrives, the call says to send it again.
 - **Draft figures.** A complete draft asset from `fetch` includes its figures in print order. `get_attachment` reads one figure image by the asset id and figure id. A draft the caller may not read still withholds its figures.
@@ -42,7 +42,7 @@ Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five
 
 ## Service 4.31.4
 
-Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five prompts. Authenticated acceptance checks remain separate.
+Anonymous discovery and authenticated acceptance checks are not yet recorded.
 
 - **Compatibility start tool retired.** `start_journey` is retired for every client. No client sees it in `tools/list`, and a call to it returns guidance to use `start_agent_workflow`.
 - **Census.** Every client sees 50 tools, 19 read-only and 31 write. Other tool names, titles and read/write labels do not change.
@@ -50,7 +50,7 @@ Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five
 
 ## Service 4.31.3
 
-Service 4.31.3 includes the change of service 4.31.2. Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five prompts. Authenticated acceptance checks remain separate.
+Service 4.31.3 includes the change of service 4.31.2. Anonymous discovery and authenticated acceptance checks are not yet recorded.
 
 - **Compatibility start tool.** `tools/list` offers `start_journey` only to OpenAI clients, with its earlier definition unchanged. A client that holds that definition can still call it, with the same inputs and result. Other clients start agent workflows with `start_agent_workflow`.
 - **Agent questions go to the user.** The descriptions of the agent conversation tools say that the agent's questions are for the user, and that `answer_agent` sends only answers that the user gave or approved. `start_agent_workflow` takes the inputs that the user gave or approved for the request. `next_step` gives the state of the conversation in words. Other tool descriptions now describe what each tool does and returns.
