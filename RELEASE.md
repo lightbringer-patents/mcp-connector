@@ -4,6 +4,16 @@ Connector 4.31.0 was published on 3 December 2026 at 13:41:27 UTC. The [exact-ve
 
 Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 read-only and 32 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
+## Service 4.35.0
+
+Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five prompts. Authenticated acceptance checks remain separate.
+
+- New `invite_meeting_agent` and `cancel_meeting_agent_booking` tools; 51 tools, 19 read-only and 32 write.
+- `fetch` and `get_attachment` read files attached to reports and prosecution rounds on request.
+- `request_patent_preparation` shows a submission receipt in the invention capture component; results are unchanged.
+- Completed agent workflows name the view for their result.
+- Endpoint and OAuth configuration are unchanged.
+
 ## Service 4.34.0
 
 Anonymous discovery and authenticated acceptance checks are not yet recorded.
@@ -185,11 +195,7 @@ Not yet verified against the deployed service. Record the discovery date, tool c
 
 ## Service 4.23.0 metadata alignment
 
-Public initialization on 2026-11-09 returned `serverInfo.version: 4.23.0`.
-The candidate metadata now matches that service version. This check verifies
-anonymous initialization only; it does not establish authenticated host acceptance
-or registry publication of this metadata. The endpoint and OAuth configuration
-are unchanged.
+Public initialization on 2026-11-09 returned `serverInfo.version: 4.23.0`, matching the candidate metadata. This verified anonymous initialization only, not authenticated host acceptance or registry publication of this metadata. The endpoint and OAuth configuration were unchanged.
 
 ## Service 4.22.0 compatibility
 
