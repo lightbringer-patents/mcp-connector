@@ -6,6 +6,8 @@ Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 rea
 
 ## Service 4.35.0
 
+Published on 17 December 2026 at 14:09:46 UTC. The [4.35.0 registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lightbringer%2Fconnector/versions/4.35.0) and [latest entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lightbringer%2Fconnector/versions/latest) both reported active status and `isLatest: true`. Both matched the complete merged `server.json`.
+
 Public discovery on 17 December 2026 confirmed version 4.35.0, 51 tools and five prompts. Authenticated acceptance checks remain separate.
 
 - New `invite_meeting_agent` and `cancel_meeting_agent_booking` tools; 51 tools, 19 read-only and 32 write.
