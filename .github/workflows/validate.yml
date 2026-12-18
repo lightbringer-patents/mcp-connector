@@ -1,0 +1,43 @@
+name: Validate connector
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release and integration branches
+        if: github.event_name == 'pull_request'
+        env:
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if [[ "$GITHUB_BASE_REF" == main ]]; then
+            if [[ "$SAME_REPO" != true || "$GITHUB_HEAD_REF" != release/service-* ]]; then
+              echo "::error::Target dev for development. Only release branches can target main."
+              exit 1
+            fi
+            exit 0
+          fi
+
+          baseline=HEAD^1
+          if [[ "$GITHUB_BASE_REF" == dev && "$SAME_REPO" == true && "$GITHUB_HEAD_REF" == sync/main-* ]]; then
+            git merge-base --is-ancestor origin/main HEAD^2
+            baseline=origin/main
+          fi
+
+          git diff --exit-code "$baseline" HEAD -- logo-square-{light,dark}.png
+          expected=$(git show "$baseline:server.json" | jq -er '.version')
+          actual=$(git show HEAD:server.json | jq -er '.version')
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::Keep the service version unchanged outside releases and syncs from main."
+            exit 1
+          fi
+      - name: Validate metadata, icons and tool counts
+        run: python3 -I .github/validate.py

@@ -260,6 +260,24 @@ session; Claude execution, package installation and publication remain separate.
 - Preparation, review-notification and developer-feedback tools advertise `openWorldHint: true`, alongside the three portfolio tools that use external patent sources. The README lists the complete annotation sets.
 - MCP prompts are optional task starters. Startup instructions, individual tool contracts, live capture guides and installed skills have distinct roles; prompt titles make capture-and-save intent explicit.
 
+## Branches and releases
+
+- Start changes from `dev` and open development pull requests into `dev`.
+  Leave the service version and connector icons unchanged during development.
+- Cut a `release/service-*` branch from the chosen `dev` commit. Verify the
+  service version and public interface before merging a release into `main`.
+  Only release branches in this repository can target `main`.
+- Both branches require a pull request, a passing `validate` check, resolved
+  discussions and a merge commit. Peer approval is optional for `dev`.
+  A pull request into `main` requires approval from another reviewer.
+- After each release, create a `sync/main-*` branch from current `dev`, merge
+  `main` into it and open a pull request back to `dev`. Preserve the released
+  version and icons along with later development changes.
+
+Both branches are public. Run `python3 -I .github/validate.py` from the
+repository root to check metadata, icon files and README tool counts offline.
+Live compatibility checks and registry publication remain separate steps.
+
 ## Package and registry publication
 
 1. **Verify compatibility:** confirm the public tools, prompts, OAuth metadata and supported workflows against the acceptance checks below. Use a dedicated test account and synthetic material for authenticated checks, and record what was actually tested.

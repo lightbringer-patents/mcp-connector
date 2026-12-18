@@ -20,5 +20,9 @@ release notes, logs, screenshots, and packaged artifacts. Draft PRs are public t
 - If disclosure is uncertain, omit the detail and resolve it privately with a
   maintainer. Report existing leaks privately; do not quote them in a public issue.
 
+Start development work from `dev` and target `dev` with pull requests.
+Keep `main` for reviewed releases. Both branches are public.
+Follow [branches and releases](RELEASE.md#branches-and-releases).
+
 Read `README.md` for repository-specific work. Keep `AGENTS.md` and `CLAUDE.md`
 equivalent when updating this policy.
