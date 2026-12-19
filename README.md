@@ -91,7 +91,7 @@ Other hosts use their own connector UI or transport label; follow the matching p
 
 ## Tools
 
-51 tools — 19 read-only, 32 write, including `list_trade_secrets`, which needs its own scope. The table describes each tool's purpose. Its read/write labels follow `readOnlyHint`, not OAuth scope. Availability depends on consented scopes, permissions and service configuration; clients should discover their available tools and schemas through `tools/list`.
+52 tools — 20 read-only, 32 write, including `list_trade_secrets`, which needs its own scope. The table describes each tool's purpose. Its read/write labels follow `readOnlyHint`, not OAuth scope. Availability depends on consented scopes, permissions and service configuration; clients should discover their available tools and schemas through `tools/list`.
 
 | Tool | Type | Purpose |
 |---|---|---|
@@ -102,6 +102,7 @@ Other hosts use their own connector UI or transport label; follow the matching p
 | `get_company_context_template` | read | Retrieve the current company-context capture guide and update schema. |
 | `update_company_context` | write | Update selected profile fields or shared notes using the current revision; requires moderator rights and write consent. |
 | `search` | read | Find accessible innovations, documents, Strategies, meetings and vault files by name or folder path. A report result states its purpose: a deliverable report or agent working notes. |
+| `search_mentions` | read | Find accessible records by title or reference for an @mention in a supported client. |
 | `fetch` | read | Read accessible records or vault files, read an application's timeline, opt into complete asset state for Strategies, innovations, invention disclosures, drafts, reports, prosecution rounds, case relationships and PCT inventor additions, or read selected patent sections with pagination. A draft's complete asset includes its figures in print order. With `include_attachments`, it also lists the files attached to an invention disclosure, a report or a prosecution round's reports. |
 | `search_public_patents` | read | Find public patent publications by assignee, keywords or complete publication number. |
 | `show_invention_capture` | write | Present a saved innovation or its feedback through a supported component; retain a text fallback when unavailable. |
