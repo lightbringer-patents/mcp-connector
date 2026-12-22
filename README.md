@@ -202,11 +202,21 @@ compatibility interfaces for the same records. `get_strategy_template` and
 write; do not replay a failed or uncertain write through another interface.
 
 General service rules and workflow entry points are available before sign-in.
-They explain that Lightbringer provides tools for searching published patents,
-that other web or patent search services receive the query terms directly, and
-that those terms may reveal an unpublished invention. They also say that an
-independent search may duplicate work already under way in an agent workflow, and
-ask for its findings to stay distinguishable from the workflow result. Startup identity and activity are optional
+
+Lightbringer provides tools for searching published patents. Using other web
+or patent search services sends query terms directly to those services, where
+Lightbringer cannot control their confidentiality. Those terms may reveal an
+unpublished invention.
+
+General technical terms can reduce disclosure risk. When it is unclear which
+confidential details may be shared with an outside service, explain what the
+service would receive and clarify the intended scope.
+
+An independent search may duplicate work already underway in a Lightbringer
+agent workflow. Keep findings from separate searches distinguishable from the
+workflow result.
+
+Startup identity and activity are optional
 snapshots: a client can finish authorization without receiving another startup
 message. `whoami` retrieves current identity and organisation details when
 needed; where its advertised schema supports `include_members`, read consent also
