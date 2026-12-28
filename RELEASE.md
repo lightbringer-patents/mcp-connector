@@ -4,6 +4,20 @@ Connector 4.31.0 was published on 3 December 2026 at 13:41:27 UTC. The [exact-ve
 
 Public discovery on 2026-12-03 returned service version 4.31.0, 51 tools (19 read-only and 32 write) and five prompts. This verifies anonymous discovery only; authenticated permissions, host acceptance and registry publication remain separate checks. Connector metadata tracks the released service version. Plugin versions are independent of the MCP service version.
 
+## Service 4.36.0
+
+Public discovery on 28 December 2026 confirmed version 4.36.0, 52 tools and five prompts. Authenticated acceptance checks are not yet recorded.
+
+- **Record mentions.** `search_mentions` is a new read-only tool. It finds up to ten accessible records by title or reference for an @mention in a supported client. An empty query lists recent records. Each result is a link that `fetch` accepts as a record ID. After sign-in, clients that list MCP resources can also offer recent records. Agent working notes are left out of both.
+- **Text edits.** `update_asset` accepts optional `textEdits` for innovations, invention disclosures, reports and PCT inventor additions. Each edit finds an exact passage in the fetched text and replaces it, so a small correction does not resend the full text. All edits in a call are saved or none. Send either the full text or `textEdits` for the same text, not both. Strategies take complete sections as before.
+- **Reads with fewer options.** `fetch` returns the complete asset by default for case relationships, PCT inventor additions and prosecution rounds. For a report or a prosecution round, `include_attachments` without `include_asset` returns only the file list. For a draft or application text, `include_discussions` without `include_asset` returns only the discussions. An explicit `include_asset: true` still returns the complete asset.
+- **Comments across paragraphs.** The `comment` tool describes that a quoted passage can run over several paragraphs of one section.
+- **Credits used.** Agent workflow results can include `credits_used`, the credits charged for the run. The field is not returned to OpenAI clients until the updated definition is approved.
+- **Portfolio view.** `show_patent_portfolio` is titled **Lightbringer** and declares an entry point that supported clients can open without a prompt. Its name and inputs are unchanged.
+- **Census.** 52 tools, 20 read-only and 32 write. `search_mentions` is the only added tool, and no tool is removed.
+- **Host review.** On ChatGPT, `search_mentions` becomes available only after its checks, and changed definitions may remain held. A host that holds the earlier `update_asset` definition cannot send `textEdits`; complete replacement text still works.
+- Endpoint and OAuth configuration are unchanged.
+
 ## Service 4.35.0
 
 Published on 17 December 2026 at 14:09:46 UTC. The [4.35.0 registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lightbringer%2Fconnector/versions/4.35.0) and [latest entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lightbringer%2Fconnector/versions/latest) both reported active status and `isLatest: true`. Both matched the complete merged `server.json`.
